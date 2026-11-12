@@ -420,13 +420,13 @@ cat > "$HTMLOUTPUTDIR/data/$CURRENTYEAR-$CURRENTMONTH-$CURRENTDAY.html" << 'HTML
 </div>
 
 <!-- Icons -->
-<script src="https://unpkg.com/feather-icons/dist/feather.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/feather-icons@4.29.2/dist/feather.min.js"></script>
 
 <!-- Graphs -->
-<script src="https://code.highcharts.com/highcharts.js"></script>
-<script src="https://code.highcharts.com/modules/data.js"></script>
-<script src="https://code.highcharts.com/modules/exporting.js"></script>
-<script src="https://code.highcharts.com/modules/export-data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/highcharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/modules/data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/modules/exporting.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/modules/export-data.js"></script>
 
 <div class="container mx-auto py-6">
 
@@ -587,9 +587,11 @@ cat > "$HTMLOUTPUTDIR/data/$CURRENTYEAR-$CURRENTMONTH-$CURRENTDAY.html" << 'HTML
 </div>
 
 <script>
-feather.replace();
+// a CDN that fails to load must not stop the sections below from being built
+try { feather.replace(); } catch (e) { console.warn('feather', e); }
 
 // Highcharts graphs - reads from real DOM tables above
+try {
 Highcharts.chart('PerDayTrafficSummaryTableGraph', {
     data: { table: 'PerDayTrafficSummaryTable' },
     chart: { type: 'line' },
@@ -605,6 +607,7 @@ Highcharts.chart('PerHourTrafficDailyAverageTableGraph', {
     yAxis: { allowDecimals: false, title: { text: 'Units' } },
     plotOptions: { line: { dataLabels: { enabled: true }, enableMouseTracking: true } }
 });
+} catch (e) { console.warn('highcharts', e); }
 
 // Collapsible sections - built in plain JS, no Alpine, no HTML in arrays
 var sections = [
