@@ -80,6 +80,8 @@ CURRENTMONTH=$(date +'%b')
 CURRENTDAY=$(printf "%d" $(date +"%e"))
 
 $PFLOGSUMMBIN $PFLOGSUMMOPTIONS  -e $LOGFILELOCATION > /tmp/mailreport
+# addresses and warnings come from whoever sent us an email, they must not become HTML in the report
+sed -i 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g; s/"/\&quot;/g' /tmp/mailreport
 
 
 #Extract Sections from PFLOGSUMM
